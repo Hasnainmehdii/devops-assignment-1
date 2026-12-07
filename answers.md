@@ -262,6 +262,20 @@ Latest Commit: 268050f Part 3 (tasks 3-4): Document branching and merge in answe
 Explanation:
 Created an executable Bash script at scripts/health_check.sh with set -euo pipefail so errors and unset variables stop execution immediately, made it executable with chmod +x, and ran it to verify user, timestamp, working directory, active Git branch, and latest commit.
 
+## Part 4, Task 2
+Commands:
+cd ~/devops-assignment-1cat << 'EOF' > scripts/backup_repo.sh#!/usr/bin/env bashset -euo pipefailBACKUP_DIR="/tmp/devops-backups"mkdir -p "$BACKUP_DIR"TIMESTAMP=$(date +"%Y%m%d_%H%M%S")
+ARCHIVE_NAME="devops-assignment-1_${TIMESTAMP}.tar.gz"tar -czf "${BACKUP_DIR}/${ARCHIVE_NAME}"--exclude=".git".echo "Backup created: ${BACKUP_DIR}/${ARCHIVE_NAME}"ls -lh "$BACKUP_DIR"EOFchmod +x scripts/backup_repo.sh./scripts/backup_repo.sh
+
+Output:
+
+Backup created: /tmp/devops-backups/devops-assignment-1_20261207_224202.tar.gz
+total 80K
+-rw-r--r-- 1 hasnain hasnain 78K Dec  7 22:42 devops-assignment-1_20261207_224202.tar.gz
+
+Explanation:
+Created a second Bash automation script at scripts/backup_repo.sh that generates a timestamped .tar.gz backup of the project files under /tmp/devops-backups while excluding .git, made it executable with chmod +x, and ran it to verify the archive creation.
+
 
 
 
