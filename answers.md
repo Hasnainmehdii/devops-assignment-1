@@ -75,6 +75,51 @@ nothing added to commit but untracked files present (use "git add" to track)
 Explanation:
 Created a .gitignore file to exclude *.log, tmp/, and .env, added README.md, created sample ignored files and folders, and verified with git status that Git ignores them and only tracks the intended repository files.
 
+## Part 3, Task 3
+Commands:
+git checkout -b feature/part3
+echo "Branch workflow added." >> README.md
+git add README.md
+git commit -m "Part 3 (task 3): Add feature branch update to README"
+
+Output:
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ cd ~/devops-assignment-1
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ git checkout -b feature/part3
+Switched to a new branch 'feature/part3'
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ echo "Branch workflow added." >> README.md
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ git add README.md
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ git commit -m "Part 3 (task 3): Add feature branch update to README"
+[feature/part3 49ac4eb] Part 3 (task 3): Add feature branch update to README
+ 1 file changed, 1 insertion(+)
+
+
+Explanation:
+Created and switched to a new Git branch named feature/part3 so changes could be developed in isolation from main, appended a line to README.md, staged the file with git add, and recorded the change with git commit.
+
+## Part 3, Task 4
+Commands:
+git checkout main
+git merge feature/part3 --no-ff -m "Part 3 (task 4): Merge feature/part3 into main"
+git log --oneline --graph
+
+Output:
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ git checkout main
+Switched to branch 'main'
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ git merge feature/part3 --no-ff -m "Part 3 (task 4): Merge feature/part3 into main"
+Merge made by the 'ort' strategy.
+ README.md | 1 +
+ 1 file changed, 1 insertion(+)
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ git log --oneline --graph
+*   3f4f20e (HEAD -> main) Part 3 (task 4): Merge feature/part3 into main
+|\
+| * 49ac4eb (feature/part3) Part 3 (task 3): Add feature branch update to README
+|/
+* 132076d Part 2: Linux CLI tasks and screenshots
+* 068d8ba Part 1 and Part 3 (tasks 1-2): DevOps concepts, repo setup, and gitignore
+
+Explanation:
+Switched back to the main branch, merged feature/part3 using --no-ff to preserve a clear merge commit in history, and verified the branch and merge history using git log --oneline --graph.
+
 
 ## Part 2, Task 1
 
@@ -187,6 +232,9 @@ Fetched 5261 kB in 5s (1163 kB/s)
 
 Explanation:
 Running commands with sudo grants elevated privileges only for that specific action rather than keeping a permanent root shell where accidental commands or typos could damage the whole system. It also helps trace privileged actions and encourages safer day-to-day operation as a normal user.
+
+
+
 
 
 
