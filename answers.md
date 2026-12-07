@@ -234,6 +234,36 @@ Explanation:
 Running commands with sudo grants elevated privileges only for that specific action rather than keeping a permanent root shell where accidental commands or typos could damage the whole system. It also helps trace privileged actions and encourages safer day-to-day operation as a normal user.
 
 
+## Part 4, Task 1
+Commands:
+cd ~/devops-assignment-1
+cat << 'EOF' > scripts/health_check.sh
+#!/usr/bin/env bash
+set -euo pipefail
+
+echo "=== System & Repo Health Check ==="
+echo "User: $(whoami)"
+echo "Date: $(date)"
+echo "Current Directory: $(pwd)"
+echo "Git Branch: $(git rev-parse --abbrev-ref HEAD)"
+echo "Latest Commit: $(git log -1 --oneline)"
+EOF
+chmod +x scripts/health_check.sh
+./scripts/health_check.sh
+
+Output:
+=== System & Repo Health Check ===
+User: hasnain
+Date: Mon Dec  7 22:05:34 PKT 2026
+Current Directory: /home/hasnain/devops-assignment-1
+Git Branch: main
+Latest Commit: 268050f Part 3 (tasks 3-4): Document branching and merge in answers.md
+
+Explanation:
+Created an executable Bash script at scripts/health_check.sh with set -euo pipefail so errors and unset variables stop execution immediately, made it executable with chmod +x, and ran it to verify user, timestamp, working directory, active Git branch, and latest commit.
+
+
+
 
 
 
