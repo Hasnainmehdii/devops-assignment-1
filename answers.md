@@ -1,5 +1,9 @@
 # DevOps Assignment 1
 
+Name: Hasnain Mehdi
+st.id: 15493
+Repository: https://github.com/Hasnainmehdii/devops-assignment-1
+
 ## Part 1, Task 1
 Explanation:
 Two major problems in this setup are long release cycles (waiting three months to deploy creates large, high-risk batches and delays user feedback) and organizational silos with a blame culture (developers and operations work separately and point fingers when releases fail). DevOps fixes slow releases by automating builds, tests, and deployments through CI/CD pipelines so smaller changes ship frequently, and fixes silos and blame by promoting shared ownership across the full lifecycle along with blameless post-mortems focused on improving the process.
@@ -402,6 +406,290 @@ All Part 4 automation scripts completed successfully.
 Explanation:
 Created a master orchestration script at scripts/run_all.sh that runs health_check.sh, backup_repo.sh, and cleanup_tmp.sh sequentially with fail-fast error handling (set -euo pipefail), made it executable with chmod +x, and verified the full end-to-end run.
 
+
+### Part 5, Task 1
+Commands:
+```bash
+sudo apt update && sudo apt install -y apache2
+systemctl status apache2 --no-pager
+sudo systemctl stop apache2
+systemctl is-active apache2
+sudo systemctl start apache2
+sudo systemctl enable apache2
+systemctl is-enabled apache2
+journalctl -u apache2 --since today --no-pager
+
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ sudo systemctl stop apache2
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ systemctl is-active apache2
+inactive
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ sudo systemctl start apache2
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ sudo systemctl enable apache2
+Synchronizing state of apache2.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable apache2
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ systemctl is-enabled apache2
+enabled
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ journalctl -u apache2 --since today --no-pager
+Dec 07 22:45:10 DESKTOP-LTQGLH0 systemd[1]: Starting apache2.service - The Apache HTTP Server...
+Dec 07 22:45:10 DESKTOP-LTQGLH0 systemd[1]: Started apache2.service - The Apache HTTP Server.
+Dec 07 22:46:02 DESKTOP-LTQGLH0 systemd[1]: Stopping apache2.service - The Apache HTTP Server...
+Dec 07 22:46:02 DESKTOP-LTQGLH0 systemd[1]: apache2.service: Deactivated successfully.
+Dec 07 22:46:02 DESKTOP-LTQGLH0 systemd[1]: Stopped apache2.service - The Apache HTTP Server.
+Dec 07 22:46:15 DESKTOP-LTQGLH0 systemd[1]: Starting apache2.service - The Apache HTTP Server...
+Dec 07 22:46:15 DESKTOP-LTQGLH0 systemd[1]: Started apache2.service - The Apache HTTP Server.
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$
+
+### Part 5, Task 2
+Commands:
+```bash
+export APP_ENV=staging
+echo $APP_ENV
+printenv APP_ENV
+
+
+Output:
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ export APP_ENV=staging
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ echo $APP_ENV
+staging
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ printenv APP_ENV
+staging
+
+New terminal check:
+
+Bash
+echo $APP_ENV
+
+Output:
+hasnain@DESKTOP-LTQGLH0:~$echo$APP_ENV
+
+hasnain@DESKTOP-LTQGLH0:~$
+
+### Part 5, Task 3
+Commands:
+```bash
+hostname -I
+ssh-keygen -t ed25519 -C "devops-part5"
+sudo systemctl start ssh
+ssh-copy-id localhost
+ssh localhost
+whoami
+exit
+echo "Hello from Hasnain" > hello-from-hasnain.txt
+scp hello-from-hasnain.txt localhost:~/
+ssh localhost 'cat ~/.ssh/authorized_keys'
+
+
+Output:
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ sudo systemctl start ssh
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ ssh-copy-id localhost
+/usr/bin/ssh-copy-id: INFO: Source of key(s) to be installed: "/home/hasnain/.ssh/id_ed25519.pub"
+The authenticity of host 'localhost (127.0.0.1)' can't be established.
+ED25519 key fingerprint is: SHA256:liACCOjo5KgbpXxAv+rBb2Q84THhOloX9HshKqCIoK0
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+/usr/bin/ssh-copy-id: INFO: attempting to log in with the new key(s), to filter out any that are already installed
+/usr/bin/ssh-copy-id: INFO: 1 key(s) remain to be installed -- if you are prompted now it is to install the new keys
+hasnain@localhost's password:
+
+Number of key(s) added: 1
+
+Now try logging into the machine, with: "ssh 'localhost'"
+and check to make sure that only the key(s) you wanted were added.
+
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ ssh localhost
+Welcome to Ubuntu 26.04.1 LTS (GNU/Linux 6.18.58.1-microsoft-standard-WSL2 x86_64)
+hasnain@DESKTOP-LTQGLH0:~$ whoami
+hasnain
+hasnain@DESKTOP-LTQGLH0:~$ exit
+logout
+Connection to localhost closed.
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ echo "Hello from Hasnain" > hello-from-hasnain.txt
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ scp hello-from-hasnain.txt localhost:~/
+hello-from-hasnain.txt                                                                   100%   19    23.0KB/s   00:00
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ ssh localhost 'cat ~/.ssh/authorized_keys'
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIExigANjMMWGsNxjSBctejG80eWHS8Wj6ufZjd5nLL4y hasnain@DESKTOP-LTQGLH0
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$
+
+
+Explanation:
+I used ssh localhost as allowed when a partner machine is unavailable. I generated an SSH key pair with ssh-keygen, installed the public key with ssh-copy-id, verified password-less login via ssh, transferred hello-from-hasnain.txt with scp, and checked ~/.ssh/authorized_keys. The private key (~/.ssh/id_ed25519) must stay secret on my machine—if it is shared or leaked, anyone who gets it could log in as me to any machine that trusts my public key without a password, whereas the public key (~/.ssh/id_ed25519.pub) is safe to share.
+
+### Part 6, Task 1
+Script `scripts/sys_report.sh`:
+```bash
+#!/bin/bash
+HOST=$(hostname)
+DATE=$(date +%Y-%m-%d)
+USER_NAME=$(whoami)
+echo "Hostname: $HOST"
+echo "Date: $DATE"
+echo "User: $USER_NAME"
+df -h /
+
+Output:
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ nano scripts/sys_report.sh
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ chmod +x scripts/sys_report.sh
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ ./scripts/sys_report.sh
+Hostname: DESKTOP-LTQGLH0
+Date: 2026-12-07
+User: hasnain
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  1.9G  954G   1% /
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$
+
+
+Explanation:$(...) is command substitution: it runs the command and stores its output in the variable. hostname gives the machine name, date +%Y-%m-%d gives today's date in YYYY-MM-DD format, whoami gives the current username, and df -h / shows disk usage of the root filesystem in human-readable form.
+
+
+### Part 6, Task 2
+Script `scripts/backup_linux.sh`:
+```bash
+#!/bin/bash
+SRC="$HOME/assignment/linux"
+DEST="$HOME/assignment/backups"
+TS=$(date +%Y-%m-%d-%H%M)
+if [ ! -d "$SRC" ]; then
+  echo "ERROR: source $SRC does not exist" >&2
+  exit 1
+fi
+mkdir -p "$DEST"
+tar -czf "$DEST/linux-$TS.tar.gz" -C "$HOME/assignment" linux
+echo "Backup created: $DEST/linux-$TS.tar.gz"
+
+Output:
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ nano scripts/backup_linux.sh
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ chmod +x scripts/backup_linux.sh
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ ./scripts/backup_linux.sh
+Backup created: /home/hasnain/assignment/backups/linux-2026-12-07-2312.tar.gz
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$
+
+Bash
+mv ~/assignment/linux ~/assignment/linux_renamed
+./scripts/backup_linux.sh
+echo $?
+mv ~/assignment/linux_renamed ~/assignment/linux
+
+Output:
+
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ mv ~/assignment/linux ~/assignment/linux_renamed
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ ./scripts/backup_linux.sh
+ERROR: source /home/hasnain/assignment/linux does not exist
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$echo$?
+1
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ mv ~/assignment/linux_renamed ~/assignment/linux
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$
+
+Explanation:
+The script first checks whether the source folder exists. If not, it prints an error to stderr (>&2) and exits with code 1, so any caller or automated job knows it failed. mkdir -p creates the backup directory if it does not exist yet, and tar -czf creates the compressed archive with the timestamp in its filename.
+
+### Part 6, Task 3
+Script `scripts/site_check.sh`:
+```bash
+#!/bin/bash
+URL="http://localhost"
+CODE=$(curl -s -o /dev/null -w "%{http_code}" "$URL")
+if [ "$CODE" = "200" ]; then
+  echo "OK"
+else
+  echo "FAIL $CODE"
+  exit 1
+fi
+
+Run with server up:
+
+Bash
+sudo systemctl start apache2
+./scripts/site_check.sh
+echo $?
+
+Output:
+
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ sudo systemctl start apache2
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ ./scripts/site_check.sh
+OK
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ echo $?
+0
+
+Run with server down:
+
+Bash
+sudo systemctl stop apache2
+./scripts/site_check.sh
+echo $?
+sudo systemctl start apache2
+
+Output:
+
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ sudo systemctl stop apache2
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ ./scripts/site_check.sh
+FAIL 000
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$echo$?
+1
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ sudo systemctl start apache2
+
+Explanation:
+curl -s -o /dev/null -w "%{http_code}" requests the URL silently, discards the response body to /dev/null, and prints only the HTTP status code. When the status code is 200, the script prints OK and exits with 0; when the server is down or returns another code, it prints FAIL along with the code (such as 000 when connection fails) and exits with 1.
+
+
+### Part 6, Task 4
+Commands:
+```bash
+crontab -e
+
+Line added (absolute paths):
+
+*/2 * * * * /home/hasnain/devops-assignment-1/scripts/site_check.sh >> /home/hasnain/assignment/cron.log 2>&1
+
+crontab -l
+tail ~/assignment/cron.log
+
+Output:
+
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ crontab -e
+no crontab for hasnain - using an empty one
+Select an editor.  To change later, run select-editor again.
+1. /bin/nano        <---- easiest
+2. /usr/bin/vim.basic
+3. /usr/bin/vim.tiny
+4. /bin/ed
+
+Choose 1-4 [1]: 1
+crontab: installing new crontab
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ crontab -l
+# Edit this file to introduce tasks to be run by cron.
+#
+# Each task to run has to be defined through a single line
+# indicating with different fields when the task will be run
+# and what command to run for the task
+#
+# To define the time you can provide concrete values for
+# minute (m), hour (h), day of month (dom), month (mon),
+# and day of week (dow) or use '*' in these fields (for 'any').
+#
+# Notice that tasks will be started based on the cron's system
+# daemon's notion of time and timezones.
+#
+# Output of the crontab jobs (including errors) is sent through
+# email to the user the crontab file belongs to (unless redirected).
+#
+# For example, you can run a backup of all your user accounts
+# at 5 a.m every week with:
+# 0 5 * * 1 tar -zcf /var/backups/home.tgz /home/
+#
+# For more information see the manual pages of crontab(5) and cron(8)
+#
+# m h  dom mon dow   command
+*/2 * * * * /home/hasnain/devops-assignment-1/scripts/site_check.sh >> /home/hasnain/assignment/cron.log 2>&1
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ tail ~/assignment/cron.log
+OK
+
+
+Explanation:*/2 * * * * runs the job every 2 minutes. >> appends standard output to the log file, and 2>&1 redirects standard error to the same log file so both normal output and errors are recorded. Absolute paths are used because cron runs with a minimal environment and may not resolve relative paths reliably.
+Time fields (written, not installed):
+
+(a) every day at 14:30 → 30 14 * * *
+
+(b) every Monday to Friday at 06:00 → 0 6 * * 1-5
 
 
 
