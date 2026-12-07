@@ -350,6 +350,58 @@ total 80K
 Explanation:
 Created a third Bash automation script at scripts/cleanup_tmp.sh that lists backup archives in /tmp/devops-backups, removes older archives beyond the most recent one using tail and xargs, and displays the remaining files.
 
+## Part 4, Task 4
+Commands:
+cd ~/devops-assignment-1
+cat << 'EOF' > scripts/run_all.sh
+#!/usr/bin/env bash
+set -euo pipefail
+
+echo "=== 1. Running health_check.sh ==="
+./scripts/health_check.sh
+
+echo ""
+echo "=== 2. Running backup_repo.sh ==="
+./scripts/backup_repo.sh
+
+echo ""
+echo "=== 3. Running cleanup_tmp.sh ==="
+./scripts/cleanup_tmp.sh
+
+echo ""
+echo "All Part 4 automation scripts completed successfully."
+EOF
+chmod +x scripts/run_all.sh
+./scripts/run_all.sh
+
+Output:
+=== 1. Running health_check.sh ===
+=== System & Repo Health Check ===
+User: hasnain
+Date: Mon Dec  7 22:51:18 PKT 2026
+Current Directory: /home/hasnain/devops-assignment-1
+Git Branch: main
+Latest Commit: b166930 Part 4 (task 3): Add cleanup_tmp script and document in answers.md
+
+=== 2. Running backup_repo.sh ===
+Backup created: /tmp/devops-backups/devops-assignment-1_20261207_225119.tar.gz
+total 160K
+-rw-r--r-- 1 hasnain hasnain 78K Dec  7 22:42 devops-assignment-1_20261207_224202.tar.gz
+-rw-r--r-- 1 hasnain hasnain 79K Dec  7 22:51 devops-assignment-1_20261207_225119.tar.gz
+
+=== 3. Running cleanup_tmp.sh ===
+Current backups in /tmp/devops-backups:
+devops-assignment-1_20261207_225119.tar.gz
+devops-assignment-1_20261207_224202.tar.gz
+Remaining backups after cleanup:
+total 80K
+-rw-r--r-- 1 hasnain hasnain 79K Dec  7 22:51 devops-assignment-1_20261207_225119.tar.gz
+
+All Part 4 automation scripts completed successfully.
+
+Explanation:
+Created a master orchestration script at scripts/run_all.sh that runs health_check.sh, backup_repo.sh, and cleanup_tmp.sh sequentially with fail-fast error handling (set -euo pipefail), made it executable with chmod +x, and verified the full end-to-end run.
+
 
 
 
