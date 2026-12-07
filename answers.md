@@ -74,3 +74,121 @@ nothing added to commit but untracked files present (use "git add" to track)
 
 Explanation:
 Created a .gitignore file to exclude *.log, tmp/, and .env, added README.md, created sample ignored files and folders, and verified with git status that Git ignores them and only tracks the intended repository files.
+
+
+## Part 2, Task 1
+
+Commands:
+cd ~
+mkdir -p ~/assignment/linux/data/reports ~/assignment/linux/data/archive
+ls -R ~/assignment/linux
+
+Output:
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ cd ~
+hasnain@DESKTOP-LTQGLH0:~$ mkdir -p ~/assignment/linux/data/reports ~/assignment/linux/data/archive
+hasnain@DESKTOP-LTQGLH0:~$ ls -R ~/assignment/linux
+/home/hasnain/assignment/linux:
+data
+
+/home/hasnain/assignment/linux/data:
+archive  reports
+
+/home/hasnain/assignment/linux/data/archive:
+
+/home/hasnain/assignment/linux/data/reports:
+
+Explanation:
+Created the nested directories data/reports and data/archive under ~/assignment/linux using mkdir -p and listed the directory tree with ls -R.
+
+## Part 2, Task 2
+
+Commands:
+cd ~/assignment/linux
+touch report.txt run.sh
+chmod 640 report.txt
+chmod 754 run.sh
+ls -l report.txt run.sh
+
+Output:
+-rw-r----- 1 hasnain hasnain 0 Dec  7 21:02 report.txt
+-rwxr-xr-- 1 hasnain hasnain 0 Dec  7 21:02 run.sh
+
+screenshot:
+screenshots/p2t2.png
+
+Explanation:
+Used mode 640 (rw-r-----) for report.txt so the owner (6 = read+write) can read and modify it, group members (4 = read) can only read it, and others (0) have no access. Used mode 754 (rwxr-xr--) for run.sh so the owner (7 = read+write+execute) has full permissions including execution, group members (5 = read+execute) can read and run it, and others (4 = read) can only read it.
+
+## Part 2, Task 3
+
+Commands:
+cd ~/assignment/linux
+printf 'INFO start\nERROR disk full\nINFO user login\nWARN slow response\nERROR timeout\nINFO user logout\nERROR disk full\nINFO backup done\nWARN memory high\nERROR timeout\nINFO restart\nERROR disk full\n' > server.log
+grep 'ERROR' server.log | wc -l
+grep 'WARN' server.log | wc -l
+grep 'ERROR' server.log | grep 'disk'
+
+Output:
+hasnain@DESKTOP-LTQGLH0:~/assignment/linux$ grep 'ERROR' server.log | wc -l
+5
+hasnain@DESKTOP-LTQGLH0:~/assignment/linux$ grep 'WARN' server.log | wc -l
+2
+hasnain@DESKTOP-LTQGLH0:~/assignment/linux$ grep 'ERROR' server.log | grep 'disk'
+ERROR disk full
+ERROR disk full
+ERROR disk full
+
+Explanation:
+Wrote the sample log entries to server.log, piped grep matches into wc -l to count ERROR lines (3) and WARN lines (2), and chained grep commands to filter lines containing both ERROR and disk.
+
+## Part 2, Task 4
+
+Commands:
+sleep 600 &ps -fp $!kill $!
+sleep 600 &
+PID2=$!kill -9 $PID2
+
+Output:
+hasnain@DESKTOP-LTQGLH0:~/assignment/linux$ sleep 600 &
+[1] 1217
+hasnain@DESKTOP-LTQGLH0:~/assignment/linux$ ps -fp $!
+UID          PID    PPID  C STIME TTY          TIME CMD
+hasnain     1217     361  0 21:05 pts/0    00:00:00 sleep 600
+hasnain@DESKTOP-LTQGLH0:~/assignment/linux$ kill $!
+[1]+  Terminated                 sleep 600
+hasnain@DESKTOP-LTQGLH0:~/assignment/linux$ sleep 600 &
+[1] 1246
+hasnain@DESKTOP-LTQGLH0:~/assignment/linux$ PID2=$!
+hasnain@DESKTOP-LTQGLH0:~/assignment/linux$ kill -9 $PID2
+[1]+  Killed                     sleep 600
+
+screenshot:
+screenshots/p2t4.png
+
+Explanation:
+Plain kill sends SIGTERM so the process can exit cleanly and perform cleanup, whereas kill -9 sends SIGKILL which forces immediate termination by the kernel without cleanup. Use plain kill first for normal shutdowns, and reserve kill -9 for stuck or unresponsive processes that ignore SIGTERM.
+
+## Part 2, Task 5
+
+Commands:
+whoami
+groups
+sudo apt update
+
+Output:
+hasnain@DESKTOP-LTQGLH0:~/assignment/linux$ whoami
+hasnain
+hasnain@DESKTOP-LTQGLH0:~/assignment/linux$ groups
+hasnain adm dialout cdrom floppy sudo audio dip video plugdev users netdev
+hasnain@DESKTOP-LTQGLH0:~/assignment/linux$ sudo apt update
+[sudo: authenticate] Password:
+Fetched 5261 kB in 5s (1163 kB/s)
+90 packages can be upgraded. Run 'apt list --upgradable' to see them.
+
+Explanation:
+Running commands with sudo grants elevated privileges only for that specific action rather than keeping a permanent root shell where accidental commands or typos could damage the whole system. It also helps trace privileged actions and encourages safer day-to-day operation as a normal user.
+
+
+
+
+
