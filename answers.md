@@ -276,6 +276,80 @@ total 80K
 Explanation:
 Created a second Bash automation script at scripts/backup_repo.sh that generates a timestamped .tar.gz backup of the project files under /tmp/devops-backups while excluding .git, made it executable with chmod +x, and ran it to verify the archive creation.
 
+## Part 4, Task 3
+Commands:
+cd ~/devops-assignment-1
+cat << 'EOF' > scripts/cleanup_tmp.sh
+#!/usr/bin/env bash
+set -euo pipefail
+
+BACKUP_DIR="/tmp/devops-backups"
+mkdir -p "$BACKUP_DIR"
+
+echo "Current backups in $BACKUP_DIR:"
+ls -1t "$BACKUP_DIR" 2>/dev/null || true
+
+Remove older backups and keep only the latest archive
+ls -1t "$BACKUP_DIR"/*.tar.gz 2>/dev/null | tail -n +2 | xargs -r rm -f
+
+echo "Remaining backups after cleanup:"
+ls -lh "$BACKUP_DIR"
+EOF
+chmod +x scripts/cleanup_tmp.sh
+./scripts/cleanup_tmp.sh
+
+Output:
+
+Backup created: /tmp/devops-backups/devops-assignment-1_20261207_224202.tar.gz
+total 80K
+-rw-r--r-- 1 hasnain hasnain 78K Dec  7 22:42 devops-assignment-1_20261207_224202.tar.gz
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ cp /mnt/c/Users/hasna/OneDrive/Desktop/answers.md ~/devops-assignment-1/answers.md
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ git add scripts/backup_repo.sh answers.md
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ git commit -m "Part 4 (task 2): Add backup_repo script and document in answers.md"
+[main f7519ca] Part 4 (task 2): Add backup_repo script and document in answers.md
+ 2 files changed, 24 insertions(+)
+ create mode 100755 scripts/backup_repo.sh
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ git status
+On branch main
+Your branch is ahead of 'origin/main' by 1 commit.
+  (use "git push" to publish your local commits)
+
+nothing to commit, working tree clean
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ git push origin main
+Username for 'https://github.com': Hasnainmehdii
+Password for 'https://Hasnainmehdii@github.com':
+Enumerating objects: 8, done.
+Counting objects: 100% (8/8), done.
+Delta compression using up to 4 threads
+Compressing objects: 100% (5/5), done.
+Writing objects: 100% (5/5), 1.14 KiB | 166.00 KiB/s, done.
+Total 5 (delta 2), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (2/2), completed with 2 local objects.
+To https://github.com/Hasnainmehdii/devops-assignment-1.git
+   173ca82..f7519ca  main -> main
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ cat << 'EOF' > scripts/cleanup_tmp.sh
+> #!/usr/bin/env bash
+> set -euo pipefail
+> BACKUP_DIR="/tmp/devops-backups"
+> mkdir -p "$BACKUP_DIR"
+> echo "Current backups in $BACKUP_DIR:"
+> ls -1t "$BACKUP_DIR" 2>/dev/null || true
+> # Remove older backups and keep only the latest archive
+> ls -1t "$BACKUP_DIR"/*.tar.gz 2>/dev/null | tail -n +2 | xargs -r rm -f
+> echo "Remaining backups after cleanup:"
+> ls -lh "$BACKUP_DIR"
+> EOF
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ chmod +x scripts/cleanup_tmp.sh
+hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$ ./scripts/cleanup_tmp.sh
+Current backups in /tmp/devops-backups:
+devops-assignment-1_20261207_224202.tar.gz
+Remaining backups after cleanup:
+total 80K
+-rw-r--r-- 1 hasnain hasnain 78K Dec  7 22:42 devops-assignment-1_20261207_224202.tar.gz
+
+Explanation:
+Created a third Bash automation script at scripts/cleanup_tmp.sh that lists backup archives in /tmp/devops-backups, removes older archives beyond the most recent one using tail and xargs, and displays the remaining files.
+
 
 
 
