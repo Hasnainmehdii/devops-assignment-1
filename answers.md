@@ -409,7 +409,7 @@ Created a master orchestration script at scripts/run_all.sh that runs health_che
 
 ### Part 5, Task 1
 Commands:
-```bash
+bash
 sudo apt update && sudo apt install -y apache2
 systemctl status apache2 --no-pager
 sudo systemctl stop apache2
@@ -440,7 +440,7 @@ hasnain@DESKTOP-LTQGLH0:~/devops-assignment-1$
 
 ### Part 5, Task 2
 Commands:
-```bash
+bash
 export APP_ENV=staging
 echo $APP_ENV
 printenv APP_ENV
@@ -465,7 +465,7 @@ hasnain@DESKTOP-LTQGLH0:~$
 
 ### Part 5, Task 3
 Commands:
-```bash
+bash
 hostname -I
 ssh-keygen -t ed25519 -C "devops-part5"
 sudo systemctl start ssh
@@ -515,7 +515,7 @@ I used ssh localhost as allowed when a partner machine is unavailable. I generat
 
 ### Part 6, Task 1
 Script `scripts/sys_report.sh`:
-```bash
+bash
 #!/bin/bash
 HOST=$(hostname)
 DATE=$(date +%Y-%m-%d)
@@ -542,7 +542,7 @@ Explanation:$(...) is command substitution: it runs the command and stores its o
 
 ### Part 6, Task 2
 Script `scripts/backup_linux.sh`:
-```bash
+bash
 #!/bin/bash
 SRC="$HOME/assignment/linux"
 DEST="$HOME/assignment/backups"
@@ -583,7 +583,7 @@ The script first checks whether the source folder exists. If not, it prints an e
 
 ### Part 6, Task 3
 Script `scripts/site_check.sh`:
-```bash
+bash
 #!/bin/bash
 URL="http://localhost"
 CODE=$(curl -s -o /dev/null -w "%{http_code}" "$URL")
@@ -632,7 +632,7 @@ curl -s -o /dev/null -w "%{http_code}" requests the URL silently, discards the r
 
 ### Part 6, Task 4
 Commands:
-```bash
+bash
 crontab -e
 
 Line added (absolute paths):
